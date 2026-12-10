@@ -30,9 +30,17 @@ const App = () => {
   const [tasks, setTasks] = useState(taskList);
   const [newTitle, setNewTitle] = useState("");
   const [editingId, setEditingId] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const getTasksByDate = (date) => {
-    return tasks.filter((task) => task.date === date);
+    return tasks
+      .filter((task) => task?.date === date)
+      .map((task) =>
+        task?.title.toLowerCase().includes(searchQuery.toLowerCase())
+          ? task
+          : null,
+      )
+      .filter((task) => task !== null);
   };
   const todayTasks = getTasksByDate(selectedDate);
 
@@ -49,14 +57,14 @@ const App = () => {
   };
 
   const handleDeleteTask = (deleteTaskId) => {
-    setTasks(tasks.filter((task) => task.id !== deleteTaskId));
+    setTasks(tasks.filter((task) => task?.id !== deleteTaskId));
   };
 
   const handleCompleteTask = (taskId) => {
     return setTasks(
       tasks.map((task) => {
-        return task.id === taskId
-          ? { ...task, isCompleted: !task.isCompleted }
+        return task?.id === taskId
+          ? { ...task, isCompleted: !task?.isCompleted }
           : task;
       }),
     );
@@ -65,29 +73,31 @@ const App = () => {
   const handleEditTask = (newTxt, taskId) => {
     return setTasks(
       tasks.map((task) => {
-        return task.id === taskId ? { ...task, title: newTxt } : task;
+        return task?.id === taskId ? { ...task, title: newTxt } : task;
       }),
     );
   };
 
   const taskNameField = (task) => {
-    const isThisTaskEditing = task.id === editingId;
+    const isThisTaskEditing = task?.id === editingId;
 
     if (!isThisTaskEditing) {
-      return <p>{task.title}</p>;
+      return <p>{task?.title}</p>;
     }
     if (isThisTaskEditing) {
       return (
         <p>
           <input
             type="text"
-            value={task.title}
-            onChange={(e) => handleEditTask(e.target.value, task.id)}
+            value={task?.title}
+            onChange={(e) => handleEditTask(e.target.value, task?.id)}
           />
         </p>
       );
     }
   };
+
+  const handleSearchTask = () => {};
 
   return (
     <div>
@@ -103,27 +113,27 @@ const App = () => {
         Список задач по выбранной дате:
         <ul>
           {todayTasks.map((task) => (
-            <li key={task.id}>
+            <li key={task?.id}>
               <div>
                 <input
                   type="checkbox"
-                  checked={task.isCompleted}
-                  onChange={(e) => handleCompleteTask(task.id)}
+                  checked={task?.isCompleted}
+                  onChange={(e) => handleCompleteTask(task?.id)}
                 />
                 {taskNameField(task)}
                 <button
                   onClick={() => {
-                    if (task.id === editingId) {
+                    if (task?.id === editingId) {
                       setEditingId(null);
                     } else {
-                      setEditingId(task.id);
+                      setEditingId(task?.id);
                     }
                   }}
                   style={{ marginRight: "4px" }}
                 >
-                  {task.id === editingId ? "Готово" : "Изменить"}
+                  {task?.id === editingId ? "Готово" : "Изменить"}
                 </button>
-                <button onClick={() => handleDeleteTask(task.id)}>
+                <button onClick={() => handleDeleteTask(task?.id)}>
                   Удалить
                 </button>
               </div>
@@ -138,7 +148,20 @@ const App = () => {
         onChange={(e) => setNewTitle(e.target.value)}
       />
 
-      <button onClick={handleAddTask}>Добавить задачу</button>
+      <button style={{ marginRight: "4px" }} onClick={handleAddTask}>
+        Добавить задачу
+      </button>
+
+      {/* Поиск по задачам */}
+      <div style={{ marginTop: "24px" }}>
+        <h3>Поиск по задачам</h3>
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        <div>Ищем по запросу: {searchQuery}</div>
+      </div>
     </div>
   );
 };
