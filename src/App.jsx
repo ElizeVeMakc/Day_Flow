@@ -5,23 +5,65 @@ const taskList = [
   { id: 1, title: "Задача 1", date: "2026-01-01", isCompleted: false },
   { id: 2, title: "Задача 2", date: "2026-01-02", isCompleted: false },
   { id: 3, title: "Задача 3", date: "2026-01-03", isCompleted: false },
-  { id: 4, title: "Задача 4", date: "2026-12-09", isCompleted: false },
-  { id: 5, title: "Задача 5", date: "2026-12-09", isCompleted: false },
-  { id: 6, title: "Задача 6", date: "2026-12-09", isCompleted: false },
+  {
+    id: 4,
+    title: "Задача 4 от сегодня",
+    date: todayUtc,
+    isCompleted: false,
+  },
+  {
+    id: 5,
+    title: "Задача 5 от сегодня",
+    date: todayUtc,
+    isCompleted: false,
+  },
+  {
+    id: 6,
+    title: "Задача 6 от сегодня",
+    date: todayUtc,
+    isCompleted: true,
+  },
 ];
 
 const App = () => {
   const [selectedDate, setSelectedDate] = useState(todayUtc);
-
   const [tasks, setTasks] = useState(taskList);
+  const [newTitle, setNewTitle] = useState("");
+
   const getTasksByDate = (date) => {
-    return taskList.filter((task) => task.date === date);
+    return tasks.filter((task) => task.date === date);
   };
-  const todayTasks = getTasksByDate(tasks);
+  const todayTasks = getTasksByDate(selectedDate);
+
+  const handleAddTask = () => {
+    if (newTitle.trim() === "") return;
+    const newTask = {
+      id: Date.now(),
+      title: newTitle,
+      date: selectedDate,
+      isCompleted: false,
+    };
+    setTasks([...tasks, newTask]);
+    setNewTitle("");
+  };
+
+  const handleDeleteTask = (deleteTaskId) => {
+    setTasks(tasks.filter((task) => task.id !== deleteTaskId));
+  };
+
+  const handleCompleteTask = (taskId) => {
+    return setTasks(
+      tasks.map((task) => {
+        return task.id === taskId
+          ? { ...task, isCompleted: !task.isCompleted }
+          : task;
+      }),
+    );
+  };
 
   return (
     <div>
-      <h1 className="title">Привет! Это Day Flow.</h1>
+      <h1 className="title">Day Flow</h1>
       <input
         type="date"
         value={selectedDate}
@@ -30,13 +72,29 @@ const App = () => {
       <p>Выбранная дата: {selectedDate}</p>
 
       <div>
-        Задача выбранной даты:
+        Список задач по выбранной дате:
         <ul>
           {todayTasks.map((task) => (
-            <li key={task.id}>{task.title}</li>
+            <li key={task.id}>
+              <input
+                type="checkbox"
+                checked={task.isCompleted}
+                onChange={() => handleCompleteTask(task.id)}
+              />
+              {task.title}
+              <button onClick={() => handleDeleteTask(task.id)}>Удалить</button>
+            </li>
           ))}
         </ul>
       </div>
+
+      <input
+        type="text"
+        value={newTitle}
+        onChange={(e) => setNewTitle(e.target.value)}
+      />
+
+      <button onClick={handleAddTask}>Добавить задачу</button>
     </div>
   );
 };
