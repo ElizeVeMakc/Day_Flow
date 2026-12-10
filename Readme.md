@@ -4,14 +4,13 @@
 
 ## Зачем этот проект
 
-Вернуть навык писать код руками, разобраться в современном фронтенде и подготовить базу для бэкенда на Go. Код пишется самостоятельно, шаг за шагом.
+Вернуть навык писать код руками, подтянуть фронтенд и заложить базу бэкенда: Go, Docker, Kafka. Код пишется самостоятельно, шаг за шагом.
 
-## Стек (сейчас)
+## Стек
 
-- React + JavaScript
-- Vite
+**Сейчас:** React + JavaScript, Vite
 
-Дальше по плану: TypeScript, Redux Toolkit, Next.js, Go API.
+**По плану:** TypeScript → Redux Toolkit → Next.js → Go API → Docker → Kafka
 
 ## Как запустить
 
@@ -33,11 +32,11 @@ npm run dev
 }
 ```
 
-## Дорожная карта
+## Дорожная карта (обзор)
+
+Детали по направлениям — в папке [`learning/`](./learning/README.md). Здесь только крупные этапы проекта.
 
 ### Этап 1: React + JavaScript (текущий)
-
-Вспомнить JS, хуки и стейт.
 
 - [x] Пустой проект Vite + React
 - [x] Выбор даты (`input type="date"`) и `useState`
@@ -49,12 +48,16 @@ npm run dev
 - [ ] Живой поиск по названию
 - [ ] Сохранение в `localStorage` (`useEffect`)
 
+→ темы: [`learning/frontend.md`](./learning/frontend.md)
+
 ### Этап 2: TypeScript + Redux Toolkit
 
-- [ ] Проект на Vite + React + TypeScript
+- [ ] Vite + React + TypeScript
 - [ ] Интерфейс `ITask` (без `any`)
 - [ ] Задачи в `tasksSlice`
 - [ ] Типы для пропсов, событий и хуков стора
+
+→ [`learning/frontend.md`](./learning/frontend.md)
 
 ### Этап 3: Next.js (App Router)
 
@@ -62,12 +65,34 @@ npm run dev
 - [ ] Страницы `/` и `/calendar`
 - [ ] Server vs Client Components (`'use client'`)
 
+→ [`learning/next.md`](./learning/next.md)
+
 ### Этап 4: Бэкенд на Go
 
 - [ ] HTTP-сервер на Go
 - [ ] `GET/POST/PUT/DELETE` для `/tasks`
 - [ ] Связка фронта с API через `fetch`
+- [ ] Хранение: in-memory → БД
+
+→ [`learning/backend.md`](./learning/backend.md)
+
+### Этап 5: Docker
+
+- [ ] Образ и контейнер, базовый CLI
+- [ ] Dockerfile для API
+- [ ] Compose: API + БД (+ позже Kafka)
+
+→ [`learning/docker.md`](./learning/docker.md)
+
+### Этап 6: Kafka
+
+- [ ] Идея брокера: producer / consumer / topic
+- [ ] Учебное событие из API (например «задача создана»)
+- [ ] Поднять Kafka в Compose рядом со стеком
+
+→ [`learning/kafka.md`](./learning/kafka.md)
 
 ## Для ИИ-ассистента
 
-Правила наставника живут в [`.cursor/rules/learning-mentor.mdc`](.cursor/rules/learning-mentor.mdc) — Cursor подхватывает их автоматически.
+Правила наставника: [`.cursor/rules/learning-mentor.mdc`](.cursor/rules/learning-mentor.mdc)  
+Программа по темам: [`learning/`](./learning/README.md)
