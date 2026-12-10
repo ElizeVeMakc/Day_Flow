@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const todayUtc = new Date().toISOString().slice(0, 10);
 const taskList = [
@@ -26,21 +26,35 @@ const taskList = [
 ];
 
 const App = () => {
+  const localStorageTaskstr = localStorage.getItem("day-flow-tasks")
+    ? localStorage.getItem("day-flow-tasks")
+    : "";
+  const localStorageTasksArr = JSON.parse(localStorageTaskstr);
   const [selectedDate, setSelectedDate] = useState(todayUtc);
-  const [tasks, setTasks] = useState(taskList);
+  const [tasks, setTasks] = useState(
+    localStorageTasksArr.length > 0 ? localStorageTasksArr : taskList,
+  );
   const [newTitle, setNewTitle] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
 
+  useEffect(() => {
+    localStorage.setItem("day-flow-tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
   const getTasksByDate = (date) => {
-    return tasks
-      .filter((task) => task?.date === date)
-      .map((task) =>
-        task?.title.toLowerCase().includes(searchQuery.toLowerCase())
-          ? task
-          : null,
-      )
-      .filter((task) => task !== null);
+    const TasksByDate =
+      !!tasks &&
+      tasks.length > 0 &&
+      tasks
+        .filter((task) => task?.date === date)
+        .map((task) =>
+          task?.title.toLowerCase().includes(searchQuery.toLowerCase())
+            ? task
+            : null,
+        )
+        .filter((task) => task !== null);
+    return TasksByDate;
   };
   const todayTasks = getTasksByDate(selectedDate);
 
