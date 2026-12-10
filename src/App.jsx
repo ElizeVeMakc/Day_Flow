@@ -7,19 +7,19 @@ const taskList = [
   { id: 3, title: "Задача 3", date: "2026-01-03", isCompleted: false },
   {
     id: 4,
-    title: "Задача 4 от сегодня",
+    title: "Задача 4",
     date: todayUtc,
     isCompleted: false,
   },
   {
     id: 5,
-    title: "Задача 5 от сегодня",
+    title: "Задача 5",
     date: todayUtc,
     isCompleted: false,
   },
   {
     id: 6,
-    title: "Задача 6 от сегодня",
+    title: "Задача 6",
     date: todayUtc,
     isCompleted: true,
   },
@@ -29,6 +29,7 @@ const App = () => {
   const [selectedDate, setSelectedDate] = useState(todayUtc);
   const [tasks, setTasks] = useState(taskList);
   const [newTitle, setNewTitle] = useState("");
+  const [editingId, setEditingId] = useState(null);
 
   const getTasksByDate = (date) => {
     return tasks.filter((task) => task.date === date);
@@ -61,6 +62,33 @@ const App = () => {
     );
   };
 
+  const handleEditTask = (newTxt, taskId) => {
+    return setTasks(
+      tasks.map((task) => {
+        return task.id === taskId ? { ...task, title: newTxt } : task;
+      }),
+    );
+  };
+
+  const taskNameField = (task) => {
+    const isThisTaskEditing = task.id === editingId;
+
+    if (!isThisTaskEditing) {
+      return <p>{task.title}</p>;
+    }
+    if (isThisTaskEditing) {
+      return (
+        <p>
+          <input
+            type="text"
+            value={task.title}
+            onChange={(e) => handleEditTask(e.target.value, task.id)}
+          />
+        </p>
+      );
+    }
+  };
+
   return (
     <div>
       <h1 className="title">Day Flow</h1>
@@ -76,13 +104,29 @@ const App = () => {
         <ul>
           {todayTasks.map((task) => (
             <li key={task.id}>
-              <input
-                type="checkbox"
-                checked={task.isCompleted}
-                onChange={() => handleCompleteTask(task.id)}
-              />
-              {task.title}
-              <button onClick={() => handleDeleteTask(task.id)}>Удалить</button>
+              <div>
+                <input
+                  type="checkbox"
+                  checked={task.isCompleted}
+                  onChange={(e) => handleCompleteTask(task.id)}
+                />
+                {taskNameField(task)}
+                <button
+                  onClick={() => {
+                    if (task.id === editingId) {
+                      setEditingId(null);
+                    } else {
+                      setEditingId(task.id);
+                    }
+                  }}
+                  style={{ marginRight: "4px" }}
+                >
+                  {task.id === editingId ? "Готово" : "Изменить"}
+                </button>
+                <button onClick={() => handleDeleteTask(task.id)}>
+                  Удалить
+                </button>
+              </div>
             </li>
           ))}
         </ul>
