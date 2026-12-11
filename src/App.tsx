@@ -1,66 +1,43 @@
 import { useState, useEffect } from "react";
 
-const todayUtc = new Date().toISOString().slice(0, 10);
-const taskList = [
-  { id: 1, title: "Задача 1", date: "2026-01-01", isCompleted: false },
-  { id: 2, title: "Задача 2", date: "2026-01-02", isCompleted: false },
-  { id: 3, title: "Задача 3", date: "2026-01-03", isCompleted: false },
-  {
-    id: 4,
-    title: "Задача 4",
-    date: todayUtc,
-    isCompleted: false,
-  },
-  {
-    id: 5,
-    title: "Задача 5",
-    date: todayUtc,
-    isCompleted: false,
-  },
-  {
-    id: 6,
-    title: "Задача 6",
-    date: todayUtc,
-    isCompleted: true,
-  },
-];
+import { ITask, taskList, todayUtc } from "./types";
 
 const App = () => {
-  const localStorageTaskstr = localStorage.getItem("day-flow-tasks")
-    ? localStorage.getItem("day-flow-tasks")
-    : "";
-  const localStorageTasksArr = JSON.parse(localStorageTaskstr);
+  const localStorageTaskstr =
+    localStorage.getItem("day-flow-tasks") &&
+    localStorage.getItem("day-flow-tasks");
+  const localStorageTasksArr =
+    localStorageTaskstr &&
+    typeof localStorageTaskstr === "string" &&
+    JSON.parse(localStorageTaskstr);
+
   const [selectedDate, setSelectedDate] = useState(todayUtc);
-  const [tasks, setTasks] = useState(
-    localStorageTasksArr.length > 0 ? localStorageTasksArr : taskList,
+  const [tasks, setTasks] = useState<ITask[]>(
+    Array.isArray(localStorageTasksArr) && localStorageTasksArr.length > 0
+      ? localStorageTasksArr
+      : taskList,
   );
   const [newTitle, setNewTitle] = useState("");
-  const [editingId, setEditingId] = useState(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     localStorage.setItem("day-flow-tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  const getTasksByDate = (date) => {
-    const TasksByDate =
-      !!tasks &&
-      tasks.length > 0 &&
-      tasks
-        .filter((task) => task?.date === date)
-        .map((task) =>
-          task?.title.toLowerCase().includes(searchQuery.toLowerCase())
-            ? task
-            : null,
-        )
-        .filter((task) => task !== null);
-    return TasksByDate;
+  const getTasksByDate = (date: string): ITask[] => {
+    return tasks
+      .filter((task) => task.date === date)
+      .filter((task) =>
+        task.title.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
   };
   const todayTasks = getTasksByDate(selectedDate);
 
   const handleAddTask = () => {
     if (newTitle.trim() === "") return;
-    const newTask = {
+
+    const newTask: ITask = {
       id: Date.now(),
       title: newTitle,
       date: selectedDate,
@@ -70,11 +47,11 @@ const App = () => {
     setNewTitle("");
   };
 
-  const handleDeleteTask = (deleteTaskId) => {
+  const handleDeleteTask = (deleteTaskId: number) => {
     setTasks(tasks.filter((task) => task?.id !== deleteTaskId));
   };
 
-  const handleCompleteTask = (taskId) => {
+  const handleCompleteTask = (taskId: number) => {
     return setTasks(
       tasks.map((task) => {
         return task?.id === taskId
@@ -84,7 +61,7 @@ const App = () => {
     );
   };
 
-  const handleEditTask = (newTxt, taskId) => {
+  const handleEditTask = (newTxt: string, taskId: number) => {
     return setTasks(
       tasks.map((task) => {
         return task?.id === taskId ? { ...task, title: newTxt } : task;
@@ -92,7 +69,12 @@ const App = () => {
     );
   };
 
-  const taskNameField = (task) => {
+  const taskNameField = (task: {
+    id: number;
+    title: string;
+    date: string;
+    isCompleted: boolean;
+  }) => {
     const isThisTaskEditing = task?.id === editingId;
 
     if (!isThisTaskEditing) {
@@ -126,33 +108,40 @@ const App = () => {
       <div>
         Список задач по выбранной дате:
         <ul>
-          {todayTasks.map((task) => (
-            <li key={task?.id}>
-              <div>
-                <input
-                  type="checkbox"
-                  checked={task?.isCompleted}
-                  onChange={(e) => handleCompleteTask(task?.id)}
-                />
-                {taskNameField(task)}
-                <button
-                  onClick={() => {
-                    if (task?.id === editingId) {
-                      setEditingId(null);
-                    } else {
-                      setEditingId(task?.id);
-                    }
-                  }}
-                  style={{ marginRight: "4px" }}
-                >
-                  {task?.id === editingId ? "Готово" : "Изменить"}
-                </button>
-                <button onClick={() => handleDeleteTask(task?.id)}>
-                  Удалить
-                </button>
-              </div>
-            </li>
-          ))}
+          {todayTasks.map(
+            (task: {
+              id: number;
+              title: string;
+              date: string;
+              isCompleted: boolean;
+            }) => (
+              <li key={task?.id}>
+                <div>
+                  <input
+                    type="checkbox"
+                    checked={task?.isCompleted}
+                    onChange={(e) => handleCompleteTask(task?.id)}
+                  />
+                  {taskNameField(task)}
+                  <button
+                    onClick={() => {
+                      if (task?.id === editingId) {
+                        setEditingId(null);
+                      } else {
+                        setEditingId(task?.id);
+                      }
+                    }}
+                    style={{ marginRight: "4px" }}
+                  >
+                    {task?.id === editingId ? "Готово" : "Изменить"}
+                  </button>
+                  <button onClick={() => handleDeleteTask(task?.id)}>
+                    Удалить
+                  </button>
+                </div>
+              </li>
+            ),
+          )}
         </ul>
       </div>
 
