@@ -6,3 +6,6 @@ export const store = configureStore({
     tasks: tasksReducer, // ключ "tasks" — как полка на складе
   },
 });
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

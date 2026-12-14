@@ -1,22 +1,24 @@
+import "./App.css";
+
 import { useState, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  addTask,
+  deleteTask,
+  toggleComplete,
+  editTask,
+} from "./store/tasksSlice";
 
 import { ITask, taskList, todayUtc } from "./types";
+import type { RootState } from "./store/store";
 
 const App = () => {
-  const localStorageTaskstr =
-    localStorage.getItem("day-flow-tasks") &&
-    localStorage.getItem("day-flow-tasks");
-  const localStorageTasksArr =
-    localStorageTaskstr &&
-    typeof localStorageTaskstr === "string" &&
-    JSON.parse(localStorageTaskstr);
+  const dispatch = useDispatch();
 
   const [selectedDate, setSelectedDate] = useState(todayUtc);
-  const [tasks, setTasks] = useState<ITask[]>(
-    Array.isArray(localStorageTasksArr) && localStorageTasksArr.length > 0
-      ? localStorageTasksArr
-      : taskList,
-  );
+
+  const tasks = useSelector((state: RootState) => state?.tasks);
+
   const [newTitle, setNewTitle] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -43,30 +45,19 @@ const App = () => {
       date: selectedDate,
       isCompleted: false,
     };
-    setTasks([...tasks, newTask]);
+    dispatch(addTask(newTask));
     setNewTitle("");
   };
 
-  const handleDeleteTask = (deleteTaskId: number) => {
-    setTasks(tasks.filter((task) => task?.id !== deleteTaskId));
-  };
+  const handleDeleteTask = (deleteTaskId: number) =>
+    dispatch(deleteTask(deleteTaskId));
 
   const handleCompleteTask = (taskId: number) => {
-    return setTasks(
-      tasks.map((task) => {
-        return task?.id === taskId
-          ? { ...task, isCompleted: !task?.isCompleted }
-          : task;
-      }),
-    );
+    dispatch(toggleComplete(taskId));
   };
 
   const handleEditTask = (newTxt: string, taskId: number) => {
-    return setTasks(
-      tasks.map((task) => {
-        return task?.id === taskId ? { ...task, title: newTxt } : task;
-      }),
-    );
+    dispatch(editTask({ id: taskId, title: newTxt }));
   };
 
   const taskNameField = (task: {
@@ -96,7 +87,7 @@ const App = () => {
   const handleSearchTask = () => {};
 
   return (
-    <div>
+    <div className="app">
       <h1 className="title">Day Flow</h1>
       <input
         type="date"
@@ -115,29 +106,34 @@ const App = () => {
               date: string;
               isCompleted: boolean;
             }) => (
-              <li key={task?.id}>
-                <div>
-                  <input
-                    type="checkbox"
-                    checked={task?.isCompleted}
-                    onChange={(e) => handleCompleteTask(task?.id)}
-                  />
-                  {taskNameField(task)}
-                  <button
-                    onClick={() => {
-                      if (task?.id === editingId) {
-                        setEditingId(null);
-                      } else {
-                        setEditingId(task?.id);
-                      }
-                    }}
-                    style={{ marginRight: "4px" }}
-                  >
-                    {task?.id === editingId ? "Готово" : "Изменить"}
-                  </button>
-                  <button onClick={() => handleDeleteTask(task?.id)}>
-                    Удалить
-                  </button>
+              <li className="task-item" key={task?.id}>
+                <div className="task-row">
+                  <div className="task-main">
+                    <input
+                      type="checkbox"
+                      checked={task?.isCompleted}
+                      onChange={(e) => handleCompleteTask(task?.id)}
+                    />
+                    {taskNameField(task)}
+                  </div>
+
+                  <div className="task-actions">
+                    <button
+                      onClick={() => {
+                        if (task?.id === editingId) {
+                          setEditingId(null);
+                        } else {
+                          setEditingId(task?.id);
+                        }
+                      }}
+                      style={{ marginRight: "4px" }}
+                    >
+                      {task?.id === editingId ? "Готово" : "Изменить"}
+                    </button>
+                    <button onClick={() => handleDeleteTask(task?.id)}>
+                      Удалить
+                    </button>
+                  </div>
                 </div>
               </li>
             ),
