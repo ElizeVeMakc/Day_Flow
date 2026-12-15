@@ -1,27 +1,35 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { taskList } from "../types";
+import { ITask, taskList } from "../types";
 // ITask понадобится, когда типизируем state построже
+import { PayloadAction } from "@reduxjs/toolkit";
+
+const loadTasks =() => {
+  const tasks = localStorage.getItem("day-flow-tasks");
+  if (tasks) {
+    return JSON.parse(tasks) as ITask[];
+  }
+  return taskList;
+};
 
 const tasksSlice = createSlice({
   name: "tasks",          // имя отсека
-  initialState: taskList, // стартовый массив задач
+  initialState: loadTasks(), // стартовый массив задач
   reducers: {
-    // пока пусто — сюда потом addTask, deleteTask...
-    addTask: (state, action) => {
+    addTask: (state, action: PayloadAction<ITask>) => {
       state.push(action.payload);
     },
 
-    deleteTask: (state, action) => {
+    deleteTask: (state, action: PayloadAction<number>) => {
       return state.filter((task) => task.id !== action.payload);
     },
 
-    toggleComplete: (state, action) => {const task = state.find((task) => task.id === action.payload);
+    toggleComplete: (state, action: PayloadAction<number>) => {const task = state.find((task) => task.id === action.payload);
       if (task) {
         task.isCompleted = !task.isCompleted;
       }
     },
     
-    editTask: (state, action) => { 
+    editTask: (state, action: PayloadAction<{ id: number; title: string }>) => { 
       const task = state.find((task) => task.id === action.payload.id);
       if (task) {
         task.title = action.payload.title;

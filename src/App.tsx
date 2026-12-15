@@ -9,15 +9,16 @@ import {
   editTask,
 } from "./store/tasksSlice";
 
-import { ITask, taskList, todayUtc } from "./types";
-import type { RootState } from "./store/store";
+import { ITask, todayUtc } from "./types";
+import type { RootState, AppDispatch } from "./store/store";
+import TaskItem from "./TaskItem";
 
 const App = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const [selectedDate, setSelectedDate] = useState(todayUtc);
 
-  const tasks = useSelector((state: RootState) => state?.tasks);
+  const tasks = useSelector((state: RootState) => state.tasks);
 
   const [newTitle, setNewTitle] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -56,39 +57,13 @@ const App = () => {
     dispatch(toggleComplete(taskId));
   };
 
-  const handleEditTask = (newTxt: string, taskId: number) => {
+  const handleEditTask = (taskId: number, newTxt: string) => {
     dispatch(editTask({ id: taskId, title: newTxt }));
   };
 
-  const taskNameField = (task: {
-    id: number;
-    title: string;
-    date: string;
-    isCompleted: boolean;
-  }) => {
-    const isThisTaskEditing = task?.id === editingId;
-
-    if (!isThisTaskEditing) {
-      return <p>{task?.title}</p>;
-    }
-    if (isThisTaskEditing) {
-      return (
-        <p>
-          <input
-            type="text"
-            value={task?.title}
-            onChange={(e) => handleEditTask(e.target.value, task?.id)}
-          />
-        </p>
-      );
-    }
-  };
-
-  const handleSearchTask = () => {};
-
   return (
     <div className="app">
-      <h1 className="title">Day Flow</h1>
+      <h3 className="title">Day Flow</h3>
       <input
         type="date"
         value={selectedDate}
@@ -98,47 +73,23 @@ const App = () => {
 
       <div>
         Список задач по выбранной дате:
-        <ul>
-          {todayTasks.map(
-            (task: {
-              id: number;
-              title: string;
-              date: string;
-              isCompleted: boolean;
-            }) => (
-              <li className="task-item" key={task?.id}>
-                <div className="task-row">
-                  <div className="task-main">
-                    <input
-                      type="checkbox"
-                      checked={task?.isCompleted}
-                      onChange={(e) => handleCompleteTask(task?.id)}
-                    />
-                    {taskNameField(task)}
-                  </div>
-
-                  <div className="task-actions">
-                    <button
-                      onClick={() => {
-                        if (task?.id === editingId) {
-                          setEditingId(null);
-                        } else {
-                          setEditingId(task?.id);
-                        }
-                      }}
-                      style={{ marginRight: "4px" }}
-                    >
-                      {task?.id === editingId ? "Готово" : "Изменить"}
-                    </button>
-                    <button onClick={() => handleDeleteTask(task?.id)}>
-                      Удалить
-                    </button>
-                  </div>
-                </div>
-              </li>
-            ),
-          )}
-        </ul>
+        {todayTasks.length === 0 ? (
+          <p>Нет задач</p>
+        ) : (
+          <ul>
+            {todayTasks.map((task: ITask) => (
+              <TaskItem
+                key={task.id}
+                task={task}
+                handleCompleteTask={handleCompleteTask}
+                handleDeleteTask={handleDeleteTask}
+                handleEditTask={(id: number) => handleEditTask(id, newTitle)}
+                editingId={editingId ?? 0}
+                setEditingId={(id: number) => setEditingId(id)}
+              />
+            ))}
+          </ul>
+        )}
       </div>
 
       <input
