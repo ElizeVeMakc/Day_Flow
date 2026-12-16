@@ -6,7 +6,13 @@ import { PayloadAction } from "@reduxjs/toolkit";
 const loadTasks =() => {
   const tasks = localStorage.getItem("day-flow-tasks");
   if (tasks) {
-    return JSON.parse(tasks) as ITask[];
+    try {
+      const parsedTasks = JSON.parse(tasks) as ITask[];
+      return parsedTasks;
+    } catch (error) {
+      console.error("Error parsing tasks from localStorage:", error);
+      return taskList;
+    }
   }
   return taskList;
 };
