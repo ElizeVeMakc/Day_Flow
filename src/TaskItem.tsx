@@ -1,5 +1,14 @@
 import { ITask } from "./types";
 
+type TaskItemProps = {
+  task: ITask;
+  handleCompleteTask: (id: number) => void;
+  handleDeleteTask: (id: number) => void;
+  handleEditTask: (id: number, newTxt: string) => void;
+  editingId: number | null;
+  setEditingId: (id: number | null) => void;
+};
+
 const TaskItem = ({
   task,
   handleCompleteTask,
@@ -7,14 +16,7 @@ const TaskItem = ({
   handleEditTask,
   editingId,
   setEditingId,
-}: {
-  task: ITask;
-  handleCompleteTask: (id: number) => void;
-  handleDeleteTask: (id: number) => void;
-  handleEditTask: (id: number, newTxt: string) => void;
-  editingId: number | null;
-  setEditingId: (id: number | null) => void;
-}) => {
+}: TaskItemProps) => {
   const taskNameField = (task: ITask) => {
     const isThisTaskEditing = task.id === editingId;
 
@@ -33,6 +35,7 @@ const TaskItem = ({
       );
     }
   };
+
   return (
     <li className="task-item" key={task.id}>
       <div className="task-row">
@@ -49,7 +52,7 @@ const TaskItem = ({
           <button
             onClick={() => {
               if (task.id === editingId) {
-                setEditingId(0);
+                setEditingId(null);
               } else {
                 setEditingId(task.id);
               }
