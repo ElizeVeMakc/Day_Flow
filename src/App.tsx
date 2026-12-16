@@ -83,9 +83,9 @@ const App = () => {
                 task={task}
                 handleCompleteTask={handleCompleteTask}
                 handleDeleteTask={handleDeleteTask}
-                handleEditTask={(id: number) => handleEditTask(id, newTitle)}
-                editingId={editingId ?? 0}
-                setEditingId={(id: number) => setEditingId(id)}
+                handleEditTask={handleEditTask}
+                editingId={editingId}
+                setEditingId={setEditingId}
               />
             ))}
           </ul>

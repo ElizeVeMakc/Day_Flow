@@ -12,8 +12,8 @@ const TaskItem = ({
   handleCompleteTask: (id: number) => void;
   handleDeleteTask: (id: number) => void;
   handleEditTask: (id: number, newTxt: string) => void;
-  editingId: number;
-  setEditingId: (id: number) => void;
+  editingId: number | null;
+  setEditingId: (id: number | null) => void;
 }) => {
   const taskNameField = (task: ITask) => {
     const isThisTaskEditing = task.id === editingId;
