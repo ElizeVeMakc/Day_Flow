@@ -64,12 +64,23 @@ const App = () => {
   return (
     <div className="app">
       <h3 className="title">Day Flow</h3>
+      <p>Выбранная дата: {selectedDate}</p>
+      {/* Поиск по задачам */}
+      <div style={{ marginTop: "24px" }}>
+        <h3>Поиск по задачам</h3>
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        <div>Ищем по запросу: {searchQuery}</div>
+      </div>
+
       <input
         type="date"
         value={selectedDate}
         onChange={(e) => setSelectedDate(e.target.value)}
       />
-      <p>Выбранная дата: {selectedDate}</p>
 
       <div>
         Список задач по выбранной дате:
@@ -92,25 +103,22 @@ const App = () => {
         )}
       </div>
 
-      <input
-        type="text"
-        value={newTitle}
-        onChange={(e) => setNewTitle(e.target.value)}
-      />
-
-      <button style={{ marginRight: "4px" }} onClick={handleAddTask}>
-        Добавить задачу
-      </button>
-
-      {/* Поиск по задачам */}
-      <div style={{ marginTop: "24px" }}>
-        <h3>Поиск по задачам</h3>
+      <div>
+        <div
+          style={{ marginTop: "24px", fontSize: "24px", fontWeight: "bold" }}
+        >
+          Новая задача
+        </div>
         <input
           type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          value={newTitle}
+          onChange={(e) => setNewTitle(e.target.value)}
+          placeholder="Название новой задачи"
         />
-        <div>Ищем по запросу: {searchQuery}</div>
+
+        <button style={{ marginRight: "4px" }} onClick={handleAddTask}>
+          Добавить задачу
+        </button>
       </div>
     </div>
   );
