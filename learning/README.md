@@ -7,8 +7,10 @@
 ## Порядок
 
 1. [Frontend](./frontend.md) — React, JS → TypeScript, Redux  
-2. [Next.js](./next.md) — App Router, server/client  
+2. [Next.js](./next.md) — App Router, server/client, мок-API до Go  
 3. [Backend (Go)](./backend.md) — API, БД, связка с фронтом  
+
+Отобранные ссылки (не свалка): [materials.md](./materials.md). Критерии отбора — в правиле `.cursor/rules/learning-materials.mdc` и в самом `materials.md`.
 4. [Docker](./docker.md) — контейнеры, Compose, стек проекта  
 5. [Kafka](./kafka.md) — брокеры сообщений, события
 
