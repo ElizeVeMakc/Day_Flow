@@ -8,9 +8,9 @@
 
 ## Стек
 
-**Сейчас:** React + JavaScript, Vite
+**Сейчас:** React + TypeScript, Vite, Redux Toolkit
 
-**По плану:** TypeScript → Redux Toolkit → Next.js → Go API → Docker → Kafka
+**По плану:** Next.js → Go API → Docker → Kafka
 
 ## Как запустить
 
@@ -36,7 +36,7 @@ npm run dev
 
 Детали по направлениям — в папке [`learning/`](./learning/README.md). Здесь только крупные этапы проекта.
 
-### Этап 1: React + JavaScript (текущий)
+### Этап 1: React + JavaScript
 
 - [x] Пустой проект Vite + React
 - [x] Выбор даты (`input type="date"`) и `useState`
@@ -56,16 +56,16 @@ npm run dev
 
 - [ ] Календарь со встречами и событиями (отдельный раздел / вид по датам как Гугл календарь)
 - [ ] Напоминания по задаче (время, статус «напомнить», отображение в календаре)
-- [ ] Трекер полезных привычек (отдельный раздел: например «не курила», шаги за день и т.п. мб придумать систему коинов (надо изучать рынок продукта трекера привычек)  Должно быть пгалочка (отображать в календаре))
+- [ ] Трекер полезных привычек (отдельный раздел: например «не курила», шаги за день и т.п. мб придумать систему коинов (надо изучать рынок продукта трекера привычек) Должно быть пгалочка (отображать в календаре))
 
 Имеет смысл сначала пройти этап 2 (типы + стор) — так новые сущности (`Event`, `Reminder`, `Habit`) будет проще описывать. Часть календаря пересекается с этапом 3 (`/calendar`).
 
 ### Этап 2: TypeScript + Redux Toolkit
 
-- [ ] Vite + React + TypeScript
-- [ ] Интерфейс `ITask` (без `any`)
-- [ ] Задачи в `tasksSlice`
-- [ ] Типы для пропсов, событий и хуков стора
+- [x] Vite + React + TypeScript
+- [x] Интерфейс `ITask` (без `any`)
+- [x] Задачи в `tasksSlice`
+- [x] Типы для пропсов, событий и хуков стора
 
 → [`learning/frontend.md`](./learning/frontend.md)
 
@@ -74,8 +74,9 @@ npm run dev
 - [ ] Next.js + TypeScript
 - [ ] Страницы `/` и `/calendar`
 - [ ] Server vs Client Components (`'use client'`)
+- [ ] Мок-API: задержка, loading, ошибка (кнопка на UI), retry — до настоящего Go
 
-→ [`learning/next.md`](./learning/next.md)
+→ [`learning/next.md`](./learning/next.md) · материалы: [`learning/materials.md`](./learning/materials.md)
 
 ### Этап 4: Бэкенд на Go
 
