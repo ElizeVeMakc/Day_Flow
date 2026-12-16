@@ -6,9 +6,9 @@
 
 ## Порядок
 
-1. [Frontend](./frontend.md) — React, JS → TypeScript, Redux  
-2. [Next.js](./next.md) — App Router, server/client, мок-API до Go  
-3. [Backend (Go)](./backend.md) — API, БД, связка с фронтом  
+1. [Frontend](./frontend.md) — React, TypeScript, Redux (волны + что уже закрыли)  
+2. [Next.js](./next.md) — App Router, мок-API, календарь с видами  
+3. [Backend (Go)](./backend.md) — синтаксис + задачи Easy, потом API `/tasks`, БД  
 
 Отобранные ссылки (не свалка): [materials.md](./materials.md). Критерии отбора — в правиле `.cursor/rules/learning-materials.mdc` и в самом `materials.md`.
 4. [Docker](./docker.md) — контейнеры, Compose, стек проекта  
