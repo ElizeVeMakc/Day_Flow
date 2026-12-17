@@ -1,4 +1,4 @@
-export const today = new Date().toISOString().slice(0, 10);
+export const today = "2026-12-17";
 
 export const taskList = [
   { id: 1, title: "Задача 1", date: "2026-01-01", isCompleted: false },
@@ -24,15 +24,15 @@ export const taskList = [
   },
 ];
 
-const todayTasksList = taskList.filter((task) => task.date === today);
+const TasksList = ({ selectedDate }: { selectedDate: string }) => {
+  const todayTasksList = taskList.filter((task) => task.date === selectedDate);
 
-const TasksList = () => {
   return (
     <ul>
       {todayTasksList.length > 0 ? (
         todayTasksList.map((task) => <li key={task.id}>{task.title}</li>)
       ) : (
-        <li>Нет задач на сегодня</li>
+        <li>Нет задач на эту дату</li>
       )}
     </ul>
   );

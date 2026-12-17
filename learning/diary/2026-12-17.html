@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Учебный дневник — 17 декабря 2026 · Day Flow</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-elevated: #1a222d;
+      --bg-card: #1e2836;
+      --border: #2d3a4d;
+      --text: #e8eef6;
+      --text-muted: #9aabc0;
+      --accent: #3d9cf0;
+      --accent-soft: rgba(61, 156, 240, 0.15);
+      --success: #3ecf8e;
+      --success-soft: rgba(62, 207, 142, 0.12);
+      --warn: #f0b429;
+      --warn-soft: rgba(240, 180, 41, 0.12);
+      --danger: #f07178;
+      --danger-soft: rgba(240, 113, 120, 0.12);
+      --tip: #c792ea;
+      --tip-soft: rgba(199, 146, 234, 0.12);
+      --code-bg: #0b1016;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 900px 500px at 10% -10%, rgba(61, 156, 240, 0.18), transparent),
+        radial-gradient(ellipse 700px 400px at 90% 0%, rgba(62, 207, 142, 0.1), transparent),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header.hero {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-meta {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p { margin: 0 0 0.75rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      margin: 0.4rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    li { margin-bottom: 0.4rem; }
+    li:last-child { margin-bottom: 0; }
+
+    .muted { color: var(--text-muted); }
+    .strong { color: var(--text); font-weight: 600; }
+
+    .skills {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .skill {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .skill-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--success);
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .progress-block {
+      margin: 1rem 0;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .progress-label span:last-child {
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar {
+      height: 12px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2b7fd4, var(--accent));
+    }
+
+    .bar.goal > i {
+      background: linear-gradient(90deg, #2a9d6a, var(--success));
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin: 0.85rem 0;
+      border: 1px solid;
+      font-size: 0.92rem;
+    }
+
+    .callout:last-child { margin-bottom: 0; }
+
+    .callout strong.label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .callout.tip {
+      background: var(--tip-soft);
+      border-color: rgba(199, 146, 234, 0.35);
+    }
+    .callout.tip .label { color: var(--tip); }
+
+    .callout.warn {
+      background: var(--warn-soft);
+      border-color: rgba(240, 180, 41, 0.35);
+    }
+    .callout.warn .label { color: var(--warn); }
+
+    .callout.ok {
+      background: var(--success-soft);
+      border-color: rgba(62, 207, 142, 0.35);
+    }
+    .callout.ok .label { color: var(--success); }
+
+    .callout.danger {
+      background: var(--danger-soft);
+      border-color: rgba(240, 113, 120, 0.35);
+    }
+    .callout.danger .label { color: var(--danger); }
+
+    .callout.info {
+      background: var(--accent-soft);
+      border-color: rgba(61, 156, 240, 0.35);
+    }
+    .callout.info .label { color: var(--accent); }
+
+    pre, code {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    code.inline {
+      background: var(--code-bg);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      color: #9cdcfe;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    .code-block pre {
+      margin: 0;
+      white-space: pre-wrap;
+      color: #d4dce8;
+      line-height: 1.45;
+    }
+
+    .code-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .error-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .error-item {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--danger);
+      border-radius: 0 10px 10px 0;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .error-item h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+
+    .tag.ts { background: rgba(61, 156, 240, 0.2); color: var(--accent); }
+    .tag.logic { background: rgba(240, 180, 41, 0.2); color: var(--warn); }
+    .tag.next { background: rgba(62, 207, 142, 0.2); color: var(--success); }
+    .tag.attn { background: rgba(240, 113, 120, 0.2); color: var(--danger); }
+
+    .timeline {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .timeline-row:last-child { border-bottom: none; }
+    .timeline-row time {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 0.55rem 0.55rem 0.55rem 2rem;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .checklist li::before {
+      content: "→";
+      position: absolute;
+      left: 0.7rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .card { box-shadow: none; border-color: #ccc; background: #fff; break-inside: avoid; }
+      .toc { display: none; }
+      :root {
+        --text: #111;
+        --text-muted: #444;
+        --bg-card: #fff;
+        --bg-elevated: #f5f5f5;
+        --border: #ddd;
+        --code-bg: #f0f0f0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Day Flow · учебный дневник</div>
+      <h1>17 декабря 2026 — прогресс за день</h1>
+      <p class="hero-meta">
+        Тема: <strong>Next.js · волна 3</strong> (клиентский UI на главной) ·
+        Коммит: <code class="inline">Добавила на Next выбор даты и список задач на главной.</code>
+      </p>
+      <ul class="toc">
+        <li><a href="#s1">1. Итог</a></li>
+        <li><a href="#s2">2. Объём</a></li>
+        <li><a href="#s3">3. Сроки</a></li>
+        <li><a href="#s4">4. Ошибки</a></li>
+        <li><a href="#s5">5. Real-world</a></li>
+        <li><a href="#s6">6. Анти-ИИ</a></li>
+        <li><a href="#s7">7. Нагрузка</a></li>
+        <li><a href="#s8">8. Следующий шаг</a></li>
+      </ul>
+    </header>
+
+    <!-- 1 -->
+    <section class="card" id="s1">
+      <h2><span class="num">1</span> Итог за сегодня</h2>
+      <p>
+        Сегодня ты уже не «ставила Next», а <strong>переносила кусок планера руками</strong>:
+        выбор даты, мок-список задач, разделение на компоненты и разбор границы сервер/клиент.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-row">
+          <time>~11:20</time>
+          <span>Зачем папка <code class="inline">web/</code> рядом с Vite — структура монорепо без догмы.</span>
+        </div>
+        <div class="timeline-row">
+          <time>~11:30–12:40</time>
+          <span><code class="inline">DayPicker</code> + <code class="inline">TasksList</code>: стейт, пропсы, идея «поднять дату выше».</span>
+        </div>
+        <div class="timeline-row">
+          <time>~12:40–15:10</time>
+          <span>Отладка: типы <code class="inline">string</code> vs <code class="inline">Date</code>, <code class="inline">"use client"</code>, пререндер и <code class="inline">new Date()</code>.</span>
+        </div>
+        <div class="timeline-row">
+          <time>~15:10–15:50</time>
+          <span>Коммит черновика волны 3 + глубокий разбор <code class="inline">"use client"</code> на рабочих примерах.</span>
+        </div>
+      </div>
+
+      <p class="strong" style="margin-top:1rem">Что отработала на практике</p>
+      <div class="skills">
+        <div class="skill">
+          <span class="skill-dot"></span>
+          <span>Клиентский островок: директива <code class="inline">"use client"</code> + <code class="inline">useState</code> на странице/компонентах.</span>
+        </div>
+        <div class="skill">
+          <span class="skill-dot"></span>
+          <span>Контролируемый <code class="inline">input type="date"</code> через пропсы <code class="inline">selectedDate</code> / <code class="inline">onChange</code>.</span>
+        </div>
+        <div class="skill">
+          <span class="skill-dot"></span>
+          <span>Мок-данные + <code class="inline">.filter</code> / <code class="inline">.map</code> в Next (тот же паттерн, что в Vite-планере).</span>
+        </div>
+        <div class="skill">
+          <span class="skill-dot"></span>
+          <span>Чтение ошибок TypeScript и терминала Next (не «красная стена», а конкретный сигнал).</span>
+        </div>
+        <div class="skill">
+          <span class="skill-dot"></span>
+          <span>Знакомство с ограничением: «текущее время» нельзя спокойно считать при пререндере.</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong class="label">Честно про незакрытый кусок</strong>
+        Связка «сменила дату → другой список» ещё не доведена до конца:
+        в <code class="inline">TasksList</code> фильтр всё ещё завязан на зашитый <code class="inline">today</code>,
+        а не на <code class="inline">selectedDate</code> из родителя. Пикер живой — список пока «сам по себе».
+        Это нормальная точка паузы, не провал.
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="s2">
+      <h2><span class="num">2</span> Оценка объёма</h2>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Текущая тема: Next.js (этап 3, волны 0–6)</span>
+          <span>~38%</span>
+        </div>
+        <div class="bar"><i style="width:38%"></i></div>
+        <p class="note">
+          Волны 0–2 (картинка + скелет + маршруты <code class="inline">/</code> и <code class="inline">/calendar</code>) — вчера/позавчера.
+          Сегодня — вход в волну 3 (~четверть волны). Мок-API, календарь-виды, живой Go — ещё впереди.
+        </p>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Цель: уверенный Middle (совр. фронт + база бэка + общая база)</span>
+          <span>~28%</span>
+        </div>
+        <div class="bar goal"><i style="width:28%"></i></div>
+        <p class="note">
+          Закрыты этап 1 (React-CRUD) и база этапа 2 (TS + RTK). Next в процессе.
+          Go / Docker / Kafka / уверенный «боевой» фронт с loading/error/архитектурой — ещё ~70% пути.
+          Один день не должен «съедать» большой процент цели — и сегодня он этого и не делал: он закрепил опору.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Что уже «в руках»</h3>
+          Vite-планер целиком · типы · слайс · Next-скелет · Link · layout · клиентский пикер
+        </div>
+        <div class="mini-card">
+          <h3>Что ещё в теме Next</h3>
+          Связка даты↔список · CRUD на клиенте · стор · мок-API · календарь день/неделя/месяц/год
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="s3">
+      <h2><span class="num">3</span> Прогноз по срокам</h2>
+      <p>
+        Ориентир при <strong>том же темпе</strong>: рабочие окна днём + короткие сессии без марафонов,
+        примерно как 16–17 декабря (теория + микро-практика, не «весь Next за раз»).
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Закрыть текущую тему (Next)</h3>
+          <p style="margin:0"><strong>≈ 4–7 недель</strong> регулярных занятий.<br />
+          <span class="muted">Волна 3 ещё 3–5 сессий · мок-API 1–2 недели · календарь-виды 1–2 недели кусками.</span></p>
+        </div>
+        <div class="mini-card">
+          <h3>Целевой Middle-стек</h3>
+          <p style="margin:0"><strong>≈ 7–11 месяцев</strong> спокойного темпа.<br />
+          <span class="muted">После Next: Go API · Docker · Kafka · плюс закрепление фронта на реальных запросах.</span></p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong class="label">Как читать прогноз</strong>
+        Это не дедлайн и не «ты отстаёшь». Это линейка: при паузах срок растягивается без вины;
+        при чуть более частых коротких сессиях (лучше 40–70 мин регулярно, чем 4 часа раз в неделю) Next закрывается ближе к нижнему краю.
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="s4">
+      <h2><span class="num">4</span> Разбор работы и ошибок</h2>
+
+      <div class="callout ok">
+        <strong class="label">Скорость восприятия и внимательность</strong>
+        Восприятие сегодня — <strong>хорошее</strong>: ты сама спрашивала «что за ошибка», присылала куски терминала,
+        уточняла про папку <code class="inline">web</code> и просила разбор <code class="inline">"use client"</code> с рабочими примерами.
+        Это зрелый режим обучения, не «сделай за меня».
+        Внимательность к <em>целому потоку данных</em> пока проседает под нагрузкой отладки —
+        типично, когда несколько новых правил Next сыплются подряд. Не «тупость», а перегруз рабочей памяти.
+      </div>
+
+      <div class="error-list">
+        <div class="error-item">
+          <h3>
+            <span class="tag ts">TS</span>
+            <code class="inline">string | Date</code> не подходит туда, где ждём <code class="inline">string</code>
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> пробел в договорённости «дата в планере = строка <code class="inline">YYYY-MM-DD</code>»,
+            плюс привычка из JS тащить <code class="inline">new Date()</code>. Не невнимательность — столкновение двух моделей.
+          </p>
+        </div>
+
+        <div class="error-item">
+          <h3>
+            <span class="tag next">Next</span>
+            Хуки на странице без <code class="inline">"use client"</code>
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> новое правило экосистемы (в Vite этого нет). Синтаксис React ты знаешь —
+            не хватало карты «где хукам вообще можно жить в App Router».
+          </p>
+        </div>
+
+        <div class="error-item">
+          <h3>
+            <span class="tag attn">Runtime</span>
+            <code class="inline">selectedDate is not defined</code>
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> смесь невнимательности и спешки при правках —
+            проп уже прописали, а <code class="inline">useState</code> наверху убрали/не вернули.
+            Классика «латаю симптом → ломаю объявление».
+          </p>
+        </div>
+
+        <div class="error-item">
+          <h3>
+            <span class="tag logic">Логика</span>
+            <code class="inline">onChange={'{new Date()…}'}</code> вместо функции-сеттера
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> путаница «что положить в проп»: значение vs колбэк.
+            Не синтаксис языка, а модель пропсов контролируемого компонента.
+            Плюс лёгкий след «автодополнение / догадка» вместо вопроса: «что именно ждёт <code class="inline">onChange</code>?».
+          </p>
+        </div>
+
+        <div class="error-item">
+          <h3>
+            <span class="tag next">Next</span>
+            <code class="inline">new Date()</code> в теле компонента при пререндере
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> чистое незнание правила Next (<code class="inline">cacheComponents</code> / unstable value).
+            Ты несколько раз упиралась в то же место — нормально для первого раза; правило ещё не «сели в мышцы».
+          </p>
+        </div>
+
+        <div class="error-item">
+          <h3>
+            <span class="tag logic">Архитектура UI</span>
+            Дата в пикере, список фильтрует «сегодня»
+          </h3>
+          <p class="muted" style="margin:0">
+            <strong>Причина:</strong> пробел в базовой логике «общий стейт выше детей» —
+            идея уже проговорена, в коде ещё не закреплена. Это главный учебный узел дня, не мелочь.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong class="label">Главный вывод по ошибкам</strong>
+        Сегодня доминировали не «забыла скобку», а <em>модели</em>: тип даты, колбэк vs значение, где живёт стейт, что нельзя считать при пререндере.
+        Это как раз то, что отличает «писала через ИИ» от «понимаю поток» — и ты как раз это чинишь.
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="s5">
+      <h2><span class="num">5</span> Применение на практике (Real-world)</h2>
+
+      <p class="strong">Где пригодятся сегодняшние знания на работе</p>
+      <ul>
+        <li>Фильтры дашборда: «выбрал день / статус → другая таблица» (общий стейт + пропсы вниз).</li>
+        <li>Формы с датой: дедлайны, отпуска, слоты записи — почти всегда строка или ISO, не «живой» <code class="inline">Date</code> в инпуте.</li>
+        <li>Страницы Next: шапка и контент с сервера, а виджеты с кликами — клиентские островки.</li>
+        <li>Код-ревью и онбординг в репо на App Router: сразу видно, почему коллега повесил <code class="inline">"use client"</code> на весь <code class="inline">page.tsx</code>.</li>
+      </ul>
+
+      <p class="strong">Типичные ошибки в коммерческих проектах</p>
+      <ul>
+        <li>Весь сайт помечен <code class="inline">"use client"</code> «на всякий случай» → раздутый JS-бандл.</li>
+        <li>Дата через <code class="inline">toISOString().slice(0, 10)</code> без учёта таймзоны → «вчерашний день» у пользователей в другом UTC.</li>
+        <li>Два компонента со своим «источником правды» (как твои пикер и список) → UI врёт, баг «плавает».</li>
+        <li><code class="inline">new Date()</code> / <code class="inline">Math.random()</code> при SSR → гидрация расходится, мигание, странные логи.</li>
+      </ul>
+
+      <div class="callout danger">
+        <strong class="label">От чего защищают сегодняшние знания</strong>
+        <ul style="margin-bottom:0">
+          <li><strong>Баги данных:</strong> список не совпадает с выбранным фильтром (рассинхрон стейта).</li>
+          <li><strong>Баги времени:</strong> сдвиг дня у пользователей не в твоём часовом поясе.</li>
+          <li><strong>Производительность:</strong> лишний клиентский JS, если интерактив тащить на всю страницу.</li>
+          <li><strong>Архитектура:</strong> понимание границы server/client — меньше «магии» и костылей при подключении API.</li>
+          <li><strong>Уязвимости (задел):</strong> секреты и ключи не должны оказываться в клиентском бандле — сегодняшняя граница server/client как раз про это мышление.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="s6">
+      <h2><span class="num">6</span> Анти-ИИ проверка</h2>
+      <p>На что смотреть в ревью кода по сегодняшней теме, если его набросала нейросеть:</p>
+
+      <div class="error-list">
+        <div class="error-item" style="border-left-color: var(--tip)">
+          <h3>Лишний или недостающий <code class="inline">"use client"</code></h3>
+          <p class="muted" style="margin:0">
+            ИИ часто либо вешает директиву на весь <code class="inline">layout</code>/<code class="inline">page</code>,
+            либо забывает её и оставляет хуки в Server Component. Проверка: «где реально нужны клики/стейт?»
+          </p>
+        </div>
+        <div class="error-item" style="border-left-color: var(--tip)">
+          <h3>Галлюцинации API Next</h3>
+          <p class="muted" style="margin:0">
+            Устаревшие Pages Router-паттерны (<code class="inline">getServerSideProps</code>, <code class="inline">_app</code>),
+            выдуманные пропсы, неверные пути файлов. У вас ещё и свежий Next — сверять с докой в <code class="inline">node_modules/next</code>, не с памятью модели.
+          </p>
+        </div>
+        <div class="error-item" style="border-left-color: var(--tip)">
+          <h3>Дата как каша типов</h3>
+          <p class="muted" style="margin:0">
+            ИИ любит мешать <code class="inline">Date</code>, строку и <code class="inline">dayjs</code> в одном потоке.
+            В Day Flow правило простое: в UI и в модели задачи — строка <code class="inline">YYYY-MM-DD</code>, пока сами не решите иначе.
+          </p>
+        </div>
+        <div class="error-item" style="border-left-color: var(--tip)">
+          <h3>Костыль вместо lifting state</h3>
+          <p class="muted" style="margin:0">
+            Дубли стейта, <code class="inline">useEffect</code> «синхронизировать дату в список», глобальный стор «на трёх строках» —
+            вместо одного родителя и пропсов. Если видишь эффект только чтобы пробросить значение рядом — стоп, пересмотри дерево.
+          </p>
+        </div>
+        <div class="error-item" style="border-left-color: var(--tip)">
+          <h3><code class="inline">new Date()</code> «где попало»</h3>
+          <p class="muted" style="margin:0">
+            ИИ спокойно ставит текущее время в рендер/модуль. В Next с пререндером это мина.
+            Ок: обработчик клика, <code class="inline">useEffect</code> после монтирования. Не ок: тело компонента / top-level модуля для начального UI.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-caption">Мини-чеклист перед «Accept» от ИИ</div>
+        <pre>✓ Есть ли "use client" только там, где нужны хуки/события?
+✓ Дата везде одного типа (у нас — string YYYY-MM-DD)?
+✓ Один источник правды для выбранного дня?
+✓ Нет new Date() / Date.now() в пререндере?
+✓ filter/map смотрят на тот же selectedDate, что и пикер?</pre>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="s7">
+      <h2><span class="num">7</span> Оценка нагрузки и поддержка</h2>
+
+      <div class="callout warn">
+        <strong class="label">Нагрузка за присест</strong>
+        По объёму — <strong>на верхней границе нормы, но ещё ок</strong>.
+        Сессия растянулась с перерывами примерно с позднего утра до второй половины дня:
+        практика + несколько кругов отладки + теория <code class="inline">"use client"</code>.
+        Этого достаточно, чтобы устать. Больше в тот же день наслаивать (Redux в Next, мок-API) уже не стоит —
+        мозг будет путать причины ошибок.
+      </div>
+
+      <div class="callout ok">
+        <strong class="label">Похвала за измеримое (не «ты молодец»)</strong>
+        <ul style="margin-bottom:0">
+          <li>Есть коммит с конкретной формулировкой результата: пикер и список на Next.</li>
+          <li>Сама разложила UI на <code class="inline">DayPicker</code> и <code class="inline">TasksList</code> — это уже мышление компонентами, не «всё в page».</li>
+          <li>Прошла цепочку из 4–5 разных классов ошибок (TS → server/client → ReferenceError → prerender) и не сдалась — это навык отладки, он дороже «сразу идеальный код».</li>
+          <li>Задала правильный вопрос про <code class="inline">"use client"</code> с запросом рабочих примеров — так закрепляется смысл, а не только строка в файле.</li>
+          <li>Сознательно отложила «живое сегодня» на потом — умение резать scope, а не геройствовать.</li>
+        </ul>
+      </div>
+
+      <p class="muted">
+        Если внутренний голос говорит «да там же ничего не работает до конца» — он обесценивает черновик.
+        Черновик с понятной дыркой (список не слушает дату) — это прогресс с картой, не хаос.
+      </p>
+    </section>
+
+    <!-- 8 -->
+    <section class="card" id="s8">
+      <h2><span class="num">8</span> Следующий шаг</h2>
+      <p>Одно занятие — одна цель: <strong>список слушает выбранную дату</strong>. Заглушку даты не трогаем.</p>
+
+      <ul class="checklist">
+        <li>
+          В <code class="inline">TasksList</code> принять проп <code class="inline">selectedDate: string</code>
+          и фильтровать <code class="inline">task.date === selectedDate</code> (не зашитый <code class="inline">today</code>).
+        </li>
+        <li>
+          В <code class="inline">page.tsx</code> передать <code class="inline">selectedDate={'{selectedDate}'}</code> в список.
+        </li>
+        <li>
+          Проверка руками: дата <code class="inline">2026-01-01</code> → «Задача 1»;
+          дата как у задач 4–6 → несколько пунктов; пустой день → «Нет задач на эту дату».
+        </li>
+        <li>
+          По желанию в конце занятия (2 минуты): своими словами записать —
+          «почему стейт даты живёт в родителе, а не в DayPicker».
+        </li>
+      </ul>
+
+      <div class="callout tip">
+        <strong class="label">Что пока не делать</strong>
+        Не подключать Redux, не чинить «настоящее сегодня» через <code class="inline">useEffect</code>,
+        не начинать мок-API. Сначала замкни контур дата ↔ список — это закрепит сегодняшний урок про lifting state.
+      </div>
+
+      <div class="code-block">
+        <div class="code-caption">Напоминалка себе (не готовый код «скопируй всё»)</div>
+        <pre>родитель держит selectedDate
+  → DayPicker только показывает и вызывает onChange(строка)
+  → TasksList только читает selectedDate и filter'ит</pre>
+      </div>
+    </section>
+
+    <footer>
+      Day Flow · дневник от 17.12.2026 · файл можно открыть в браузере или сохранить в архив обучения<br />
+      Путь: <code class="inline">learning/diary/2026-12-17.html</code>
+    </footer>
+  </div>
+</body>
+</html>

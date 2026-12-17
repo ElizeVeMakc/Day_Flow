@@ -1,22 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import DayPicker from "./components/DayPicker";
 import TasksList from "./components/TasksList";
 
 const HomePage = () => {
+  const [selectedDate, setSelectedDate] = useState<string>("2026-12-17");
+
   return (
     <div>
       <main>
         <div>
           <h1>Day Flow</h1>
 
-          <DayPicker
-            selectedDate={"2026-03-17"}
-            onChange={() => {
-              new Date().toISOString().slice(0, 10);
-            }}
-          />
-          <TasksList />
+          <DayPicker selectedDate={selectedDate} onChange={setSelectedDate} />
+          <TasksList selectedDate={selectedDate} />
         </div>
       </main>
     </div>

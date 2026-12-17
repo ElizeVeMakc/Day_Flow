@@ -5,18 +5,18 @@ const DayPicker = ({
   onChange,
 }: {
   selectedDate: string;
-  onChange: (date: Date) => void;
+  onChange: (date: string) => void;
 }) => {
-  const today = "2026-03-17";
+  const today = "2026-12-17";
 
   return (
     <div>
       <input
         type="date"
         value={selectedDate}
-        onChange={(e) => onChange(new Date(e.target.value))}
+        onChange={(e) => onChange(e.target.value)}
       />
-      <button onClick={() => onChange(new Date(today))}>Today</button>
+      <button onClick={() => onChange(today)}>Today</button>
 
       <div>Выбранная дата: {selectedDate}</div>
     </div>
