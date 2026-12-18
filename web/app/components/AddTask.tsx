@@ -1,7 +1,19 @@
-const AddTask = ({ setSelectedDate, taskList }) => {
+const AddTask = ({
+  tasks,
+  setTasks,
+}: {
+  tasks: {
+    id: number;
+    title: string;
+    date: string;
+    isCompleted: boolean;
+  }[];
+  setTasks: (date: string) => void;
+}) => {
   const HandlleAddTask = () => {
-    console.log({ setSelectedDate, taskList });
+    console.log({ tasks, setTasks });
   };
+  
   return (
     <div>
       <input type="text" />

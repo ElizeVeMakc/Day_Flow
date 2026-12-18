@@ -10,8 +10,7 @@ const TasksList = ({
     title: string;
     date: string;
     isCompleted: boolean;
-  };
-  [];
+  }[];
 }) => {
   const todayTasksList = taskList.filter((task) => task.date === selectedDate);
 
