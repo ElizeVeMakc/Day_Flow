@@ -17,9 +17,9 @@ const HomePage = () => {
           <h1>Day Flow</h1>
 
           <DayPicker selectedDate={selectedDate} onChange={setSelectedDate} />
-          <TasksList selectedDate={selectedDate} taskList={taskList} />
+          <TasksList selectedDate={selectedDate} taskList={tasks} />
 
-          <AddTask tasks={tasks} setTasks={setTasks} />
+          <AddTask tasks={tasks} setTasks={setTasks} selectedDate={selectedDate}/>
         </div>
       </main>
     </div>
