@@ -10,6 +10,7 @@ import { ITask } from "./types";
 const HomePage = () => {
   const [selectedDate, setSelectedDate] = useState<string>("2026-12-17");
   const [tasks, setTasks] = useState(taskList);
+  const [search, setSearch] = useState("");
 
   const handleTaskComplete = (taskId: number) => {
     setTasks(
@@ -35,6 +36,8 @@ const HomePage = () => {
             taskList={tasks}
             handleTaskComplete={handleTaskComplete}
             handleTaskDelete={handleTaskDelete}
+            search={search}
+            setSearch={setSearch}
           />
 
           <AddTask
