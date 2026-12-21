@@ -1,46 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import { ITask } from "../types";
 
 const AddTask = ({
   tasks,
   setTasks,
   selectedDate,
 }: {
-  tasks: {
-    id: number;
-    title: string;
-    date: string;
-    isCompleted: boolean;
-  }[];
-  setTasks: (date: {
-    id: number;
-    title: string;
-    date: string;
-    isCompleted: boolean;
-  }) => void;
+  tasks: ITask[];
+  setTasks: (date: ITask[]) => void;
   selectedDate: string;
 }) => {
-  const [state, setstate] = useState("");
+  const [taskTitle, setTaskTitle] = useState("");
 
   const HandlleAddTask = (): void => {
-    setTasks: (date: {
-      id: number;
-      title: string;
-      date: string;
-      isCompleted: boolean;
-    }) => void
+    if (taskTitle.trim() === "") return;
+
+    setTasks([
+      ...tasks,
+      {
+        id: Date.now(),
+        title: taskTitle,
+        date: selectedDate,
+        isCompleted: false,
+      },
+    ]);
+    setTaskTitle("");
   };
 
   const HandlleChangeDate = (e: string) => {
-    setstate(e);
+    setTaskTitle(e);
   };
 
   return (
     <div>
       <input
         type="text"
-        value={state}
+        value={taskTitle}
         onChange={(e) => HandlleChangeDate(e.target.value)}
       />
       <button onClick={HandlleAddTask}>Добавить задачу +</button>

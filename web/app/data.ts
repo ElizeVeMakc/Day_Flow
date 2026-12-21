@@ -1,5 +1,6 @@
+import { ITask } from "./types";
 
-export const taskList = [
+export const taskList: ITask[] = [
     { id: 1, title: "Задача 1", date: "2026-01-01", isCompleted: false },
     { id: 2, title: "Задача 2", date: "2026-01-02", isCompleted: false },
     { id: 3, title: "Задача 3", date: "2026-01-03", isCompleted: false },

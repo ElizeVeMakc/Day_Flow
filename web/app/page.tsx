@@ -5,10 +5,23 @@ import DayPicker from "./components/DayPicker";
 import TasksList from "./components/TasksList";
 import AddTask from "./components/AddTask";
 import { taskList } from "./data";
+import { ITask } from "./types";
 
 const HomePage = () => {
   const [selectedDate, setSelectedDate] = useState<string>("2026-12-17");
   const [tasks, setTasks] = useState(taskList);
+
+  const handleTaskComplete = (taskId: number) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId ? { ...task, isCompleted: !task.isCompleted } : task,
+      ),
+    );
+  };
+
+  const handleTaskDelete = (deletedTask: ITask) => {
+    setTasks(tasks.filter((task) => task.id !== deletedTask.id));
+  };
 
   return (
     <div>
@@ -17,9 +30,18 @@ const HomePage = () => {
           <h1>Day Flow</h1>
 
           <DayPicker selectedDate={selectedDate} onChange={setSelectedDate} />
-          <TasksList selectedDate={selectedDate} taskList={tasks} />
+          <TasksList
+            selectedDate={selectedDate}
+            taskList={tasks}
+            handleTaskComplete={handleTaskComplete}
+            handleTaskDelete={handleTaskDelete}
+          />
 
-          <AddTask tasks={tasks} setTasks={setTasks} selectedDate={selectedDate}/>
+          <AddTask
+            tasks={tasks}
+            setTasks={setTasks}
+            selectedDate={selectedDate}
+          />
         </div>
       </main>
     </div>
