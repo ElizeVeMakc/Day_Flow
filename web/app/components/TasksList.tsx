@@ -29,6 +29,20 @@ const TasksList = ({
     .filter((task) => task.date === selectedDate)
     .filter((task) => task.title.toLowerCase().includes(search.toLowerCase()));
 
+  const taskEditing = (task: ITask) => {
+    setEditingId(task.id);
+    setEditTitle(task.title);
+  };
+
+  const handleTasksave = (task: ITask) => {
+    handleTaskEdit(task.id, editTitle);
+    setEditingId(null);
+  };
+
+  const handleTaskCancelEditing = () => {
+    setEditingId(null);
+  };
+
   return (
     <div>
       <input
@@ -48,17 +62,41 @@ const TasksList = ({
                 onChange={() => handleTaskComplete(task.id)}
                 style={{ marginRight: "4px", marginLeft: "4px" }}
               />
-              <p
-                style={{
-                  textDecoration: task.isCompleted ? "line-through" : "none",
-                }}
-              >
-                {task.title}
-              </p>
-              <button onClick={() => handleTaskEdit(task.id, task.title)}>
-                Изменить
-              </button>
-              <button onClick={() => handleTaskDelete(task)}>Удалить</button>
+
+              {editingId === task.id ? (
+                <>
+                  <input
+                    type="text"
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    style={{ marginRight: "4px", marginLeft: "4px" }}
+                  />
+                  <button onClick={() => handleTasksave(task)}>
+                    Сохранить
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p
+                    style={{
+                      textDecoration: task.isCompleted
+                        ? "line-through"
+                        : "none",
+                    }}
+                  >
+                    {task.title}
+                  </p>
+                  <button onClick={() => taskEditing(task)}>Изменить</button>
+                </>
+              )}
+
+              {editingId === task.id ? (
+                <button onClick={() => handleTaskCancelEditing()}>
+                  Отменить
+                </button>
+              ) : (
+                <button onClick={() => handleTaskDelete(task)}>Удалить</button>
+              )}
             </li>
           ))
         ) : (

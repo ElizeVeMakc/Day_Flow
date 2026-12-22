@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DayPicker from "./components/DayPicker";
 import TasksList from "./components/TasksList";
 import AddTask from "./components/AddTask";
@@ -11,6 +11,17 @@ const HomePage = () => {
   const [selectedDate, setSelectedDate] = useState<string>("2026-12-17");
   const [tasks, setTasks] = useState(taskList);
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("day-flow-tasks");
+    if (!saved) return;
+    try {
+      const parsedTasks = JSON.parse(saved) as ITask[];
+      setTasks(parsedTasks);
+    } catch (error) {
+      console.error("Error parsing tasks from localStorage:", error);
+    }
+  }, []);
 
   const handleTaskComplete = (taskId: number) => {
     setTasks(
