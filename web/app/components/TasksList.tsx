@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { ITask } from "../types";
 
 export const today = "2026-12-17";
@@ -9,6 +12,7 @@ const TasksList = ({
   handleTaskDelete,
   search,
   setSearch,
+  handleTaskEdit,
 }: {
   selectedDate: string;
   taskList: ITask[];
@@ -16,7 +20,11 @@ const TasksList = ({
   handleTaskDelete: (deletedTask: ITask) => void;
   search: string;
   setSearch: (search: string) => void;
+  handleTaskEdit: (taskId: number, newTitle: string) => void;
 }) => {
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+
   const todayTasksList = taskList
     .filter((task) => task.date === selectedDate)
     .filter((task) => task.title.toLowerCase().includes(search.toLowerCase()));
@@ -47,6 +55,9 @@ const TasksList = ({
               >
                 {task.title}
               </p>
+              <button onClick={() => handleTaskEdit(task.id, task.title)}>
+                Изменить
+              </button>
               <button onClick={() => handleTaskDelete(task)}>Удалить</button>
             </li>
           ))

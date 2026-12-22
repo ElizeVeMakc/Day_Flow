@@ -24,6 +24,16 @@ const HomePage = () => {
     setTasks(tasks.filter((task) => task.id !== deletedTask.id));
   };
 
+  const handleTaskEdit = (taskId: number, newTitle: string) => {
+    if (!newTitle.trim()) return;
+
+    setTasks(
+      tasks.map((task) =>
+        task.id === taskId ? { ...task, title: newTitle.trim() } : task,
+      ),
+    );
+  };
+
   return (
     <div>
       <main>
@@ -38,6 +48,7 @@ const HomePage = () => {
             handleTaskDelete={handleTaskDelete}
             search={search}
             setSearch={setSearch}
+            handleTaskEdit={handleTaskEdit}
           />
 
           <AddTask
