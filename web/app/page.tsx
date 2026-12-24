@@ -5,23 +5,37 @@ import DayPicker from "./components/DayPicker";
 import TasksList from "./components/TasksList";
 import AddTask from "./components/AddTask";
 import { taskList } from "./data";
-import { ITask } from "./types";
+import { getTodayLocal, ITask } from "./types";
 
 const HomePage = () => {
   const [selectedDate, setSelectedDate] = useState<string>("2026-12-17");
   const [tasks, setTasks] = useState(taskList);
   const [search, setSearch] = useState("");
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setSelectedDate(getTodayLocal());
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("day-flow-tasks");
-    if (!saved) return;
+    if (!saved) {
+      setHydrated(true);
+      return;
+    }
     try {
       const parsedTasks = JSON.parse(saved) as ITask[];
       setTasks(parsedTasks);
     } catch (error) {
       console.error("Error parsing tasks from localStorage:", error);
     }
+    setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (hydrated === false) return;
+    localStorage.setItem("day-flow-tasks", JSON.stringify(tasks));
+  }, [tasks, hydrated]);
 
   const handleTaskComplete = (taskId: number) => {
     setTasks(
@@ -51,7 +65,11 @@ const HomePage = () => {
         <div>
           <h1>Day Flow</h1>
 
-          <DayPicker selectedDate={selectedDate} onChange={setSelectedDate} />
+          <DayPicker
+            selectedDate={selectedDate}
+            onChange={setSelectedDate}
+            getTodayLocal={getTodayLocal}
+          />
           <TasksList
             selectedDate={selectedDate}
             taskList={tasks}

@@ -3,12 +3,12 @@
 const DayPicker = ({
   selectedDate,
   onChange,
+  getTodayLocal,
 }: {
   selectedDate: string;
   onChange: (date: string) => void;
+  getTodayLocal: () => string;
 }) => {
-  const today = "2026-12-17";
-
   return (
     <div>
       <input
@@ -16,7 +16,7 @@ const DayPicker = ({
         value={selectedDate}
         onChange={(e) => onChange(e.target.value)}
       />
-      <button onClick={() => onChange(today)}>Today</button>
+      <button onClick={() => onChange(getTodayLocal())}>Сегодня</button>
 
       <div>Выбранная дата: {selectedDate}</div>
     </div>
