@@ -13,23 +13,32 @@ const HomePage = () => {
   const [search, setSearch] = useState("");
   const [hydrated, setHydrated] = useState(false);
 
+  const [mokLoading, setMokLoading] = useState(true);
+
   useEffect(() => {
     setSelectedDate(getTodayLocal());
   }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("day-flow-tasks");
+
     if (!saved) {
       setHydrated(true);
-      return;
+    } else {
+      try {
+        const parsedTasks = JSON.parse(saved) as ITask[];
+        setTasks(parsedTasks);
+      } catch (error) {
+        console.error("Error parsing tasks from localStorage:", error);
+      }
+      setHydrated(true);
     }
-    try {
-      const parsedTasks = JSON.parse(saved) as ITask[];
-      setTasks(parsedTasks);
-    } catch (error) {
-      console.error("Error parsing tasks from localStorage:", error);
-    }
-    setHydrated(true);
+
+    const timerId = setTimeout(() => {
+      setMokLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timerId);
   }, []);
 
   useEffect(() => {
@@ -63,28 +72,34 @@ const HomePage = () => {
     <div>
       <main>
         <div>
-          <h1>Day Flow</h1>
+          <h1 style={{ textAlign: "center" }}>Day Flow</h1>
 
           <DayPicker
             selectedDate={selectedDate}
             onChange={setSelectedDate}
             getTodayLocal={getTodayLocal}
           />
-          <TasksList
-            selectedDate={selectedDate}
-            taskList={tasks}
-            handleTaskComplete={handleTaskComplete}
-            handleTaskDelete={handleTaskDelete}
-            search={search}
-            setSearch={setSearch}
-            handleTaskEdit={handleTaskEdit}
-          />
+          {mokLoading ? (
+            <div>Загрузка ...</div>
+          ) : (
+            <div>
+              <TasksList
+                selectedDate={selectedDate}
+                taskList={tasks}
+                handleTaskComplete={handleTaskComplete}
+                handleTaskDelete={handleTaskDelete}
+                search={search}
+                setSearch={setSearch}
+                handleTaskEdit={handleTaskEdit}
+              />
 
-          <AddTask
-            tasks={tasks}
-            setTasks={setTasks}
-            selectedDate={selectedDate}
-          />
+              <AddTask
+                tasks={tasks}
+                setTasks={setTasks}
+                selectedDate={selectedDate}
+              />
+            </div>
+          )}
         </div>
       </main>
     </div>

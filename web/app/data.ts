@@ -6,20 +6,20 @@ export const taskList: ITask[] = [
     { id: 3, title: "Задача 3", date: "2026-01-03", isCompleted: false },
     {
       id: 4,
-      title: "Задача 4",
-      date: "2026-12-17",
+      title: "Задача 4 на сеголня",
+      date: "2026-12-25",
       isCompleted: false,
     },
     {
       id: 5,
-      title: "Задача 5",
-      date: "2026-12-17",
+      title: "Задача 5 на сеголня",
+      date: "2026-12-25",
       isCompleted: false,
     },
     {
       id: 6,
-      title: "Задача 6",
-      date: "2026-12-17",
+      title: "Задача 6 на сеголня",
+      date: "2026-12-25",
       isCompleted: true,
     },
   ];

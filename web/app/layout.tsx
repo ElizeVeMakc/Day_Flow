@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 
 const header = (
   <header>
-    <Link href="/">Day Flow</Link>
+    <Link href="/"> - Day Flow - Календарь и планировщик задач</Link>
   </header>
 );
 
-const calendar = <Link href="/calendar">Calendar</Link>;
+const calendar = <Link href="/calendar"> - Календарь</Link>;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
