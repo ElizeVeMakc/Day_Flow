@@ -14,6 +14,13 @@ const HomePage = () => {
   const [hydrated, setHydrated] = useState(false);
 
   const [mokLoading, setMokLoading] = useState(true);
+  const [mokLoadError, setMokLoadError] = useState(false);
+
+  const handleTimer = () => {
+    return setTimeout(() => {
+      setMokLoading(false);
+    }, 1500);
+  };
 
   useEffect(() => {
     setSelectedDate(getTodayLocal());
@@ -33,10 +40,7 @@ const HomePage = () => {
       }
       setHydrated(true);
     }
-
-    const timerId = setTimeout(() => {
-      setMokLoading(false);
-    }, 2000);
+    const timerId = handleTimer()
 
     return () => clearTimeout(timerId);
   }, []);
@@ -68,6 +72,12 @@ const HomePage = () => {
     );
   };
 
+  const handleTryAgain = () => {
+    setMokLoadError(false);
+    setMokLoading(true);
+    handleTimer();
+  };
+
   return (
     <div>
       <main>
@@ -81,6 +91,16 @@ const HomePage = () => {
           />
           {mokLoading ? (
             <div>Загрузка ...</div>
+          ) : mokLoadError ? (
+            <>
+              <p style={{ color: "red" }}>Не получилось загрузить ;(</p>
+              <button
+                onClick={handleTryAgain}
+                style={{ marginTop: "8px", color: "blue" }}
+              >
+                Попробовать снова
+              </button>
+            </>
           ) : (
             <div>
               <TasksList
@@ -98,6 +118,13 @@ const HomePage = () => {
                 setTasks={setTasks}
                 selectedDate={selectedDate}
               />
+
+              <button
+                onClick={() => setMokLoadError(true)}
+                style={{ marginTop: "20px", color: "red" }}
+              >
+                Сломать запрос
+              </button>
             </div>
           )}
         </div>

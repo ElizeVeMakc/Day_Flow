@@ -1,7 +1,10 @@
+import { getTodayLocal } from "../types";
+
 const CalendarPage = () => {
   return (
     <div>
-      <h1>CalendarPage</h1>
+      <h1>Календарь</h1>
+      <p>Текущая дата: {getTodayLocal()}</p>
     </div>
   );
 };
