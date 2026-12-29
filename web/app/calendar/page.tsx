@@ -6,17 +6,27 @@ import { getTodayLocal } from "../types";
 const CalendarPage = () => {
   const [lastDay, setLastDay] = useState("");
   const [today, setToday] = useState("");
+  const [dayOfWeek, setDayOfWeek] = useState("");
 
   useEffect(() => {
     setToday(getTodayLocal());
+
     const now = new Date();
     const lastDay = new Date(
       now.getFullYear(),
       now.getMonth() + 1,
       0,
     ).getDate();
+
+    const firstDayMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    setDayOfWeek(firstDayMonth.getDay().toString());
+
+    console.log("firstDayMonth >>> ", firstDayMonth);
+
     setLastDay(lastDay.toString());
   }, []);
+
+  console.log("dayOfWeek >>> ", dayOfWeek);
 
   const mountDaysF = () => {
     const days = [];
@@ -24,27 +34,48 @@ const CalendarPage = () => {
       days.push(i);
     }
 
-    console.log("days >>> ", days);
     return days;
   };
 
   const mountDaysArray = mountDaysF();
+  const emptyCount = (Number(dayOfWeek) + 6) % 7;
+  const emptySlots = Array.from({ length: emptyCount }, (_, slot) => slot);
 
   return (
     <div>
       <h1>Календарь</h1>
       <p>Текущая дата: {today}</p>
-      <p>Даты этого месяца: {mountDaysArray.join(", ")}</p>
 
-      {Array.isArray(mountDaysArray) && mountDaysArray.length > 0 ? (
-        mountDaysArray.map((day) => <div key={day}>{day}</div>)
-      ) : (
-        <div>Нет подходящих результатов</div>
-      )}
-      {/*  <p>Первые 7 дней этого месяца: {mountDays().slice(0, 7)}</p>
-      <p>Последние 7 дней этого месяца: {mountDays().slice(-7)}</p>
-      <p>Средние 7 дней этого месяца: {mountDays().slice(7, -7)}</p>
-      <p>Средние 7 дней этого месяца: {mountDays().slice(7, -7)}</p> */}
+      <div style={{ display: "flex", flexWrap: "wrap" }}>
+        {emptySlots.map((slot) => (
+          <div
+            key={`empty-${slot}`}
+            style={{
+              width: "100px",
+              height: "100px",
+              border: "1px solid gray",
+            }}
+          />
+        ))}
+        {Array.isArray(mountDaysArray) && mountDaysArray.length > 0 ? (
+          mountDaysArray.map((day) => (
+            <div
+              key={day}
+              style={{
+                width: "100px",
+                height: "100px",
+                border: "1px solid gray",
+              }}
+            >
+              {day}
+            </div>
+          ))
+        ) : (
+          <div>Нет подходящих результатов</div>
+        )}
+      </div>
+
+      <p>Первый день недели: {dayOfWeek}</p>
     </div>
   );
 };
