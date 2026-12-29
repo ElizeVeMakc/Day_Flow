@@ -41,12 +41,18 @@ const CalendarPage = () => {
   const emptyCount = (Number(dayOfWeek) + 6) % 7;
   const emptySlots = Array.from({ length: emptyCount }, (_, slot) => slot);
 
+  const daysOfWeek = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
   return (
     <div>
       <h1>Календарь</h1>
       <p>Текущая дата: {today}</p>
 
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
+        {}
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
         {emptySlots.map((slot) => (
           <div
             key={`empty-${slot}`}
