@@ -24,6 +24,8 @@ const AddTask = ({
         title: taskTitle,
         date: selectedDate,
         isCompleted: false,
+        repeat: "none",
+        category: "личное",
       },
     ]);
     setTaskTitle("");

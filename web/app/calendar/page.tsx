@@ -7,7 +7,9 @@ const CalendarPage = () => {
   const [lastDay, setLastDay] = useState("");
   const [today, setToday] = useState("");
   const [dayOfWeek, setDayOfWeek] = useState("");
-  const [dayClick, setDayClick] = useState(0);
+  const [dayClick, setDayClick] = useState("");
+  const [mouthState, setMouthState] = useState("");
+  const [yearState, setYearState] = useState("");
 
   useEffect(() => {
     setToday(getTodayLocal());
@@ -18,6 +20,9 @@ const CalendarPage = () => {
       now.getMonth() + 1,
       0,
     ).getDate();
+
+    setMouthState(String(now.getMonth() + 1).padStart(2, "0"));
+    setYearState(String(now.getFullYear()));
 
     const firstDayMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     setDayOfWeek(firstDayMonth.getDay().toString());
@@ -40,7 +45,7 @@ const CalendarPage = () => {
 
   const daysOfWeek = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
   const handleClick = (day: number) => {
-    setDayClick(day);
+    setDayClick(String(day).padStart(2, "0"));
   };
 
   return (
@@ -48,30 +53,22 @@ const CalendarPage = () => {
       <h1>Календарь</h1>
       <p>Текущая дата: {today}</p>
 
-      <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
+      <div className="flex flex-wrap w-[700px] italic">
         {daysOfWeek.map((dayOfWeek) => (
           <div
             key={dayOfWeek}
-            style={{
-              width: "100px",
-              height: "25px",
-              border: "1px solid gray",
-            }}
+            className="w-[100px] h-[25px] border border-gray-500 flex items-center justify-center"
           >
             {dayOfWeek}
           </div>
         ))}
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
+      <div className="flex flex-wrap w-[700px]">
         {emptySlots.map((slot) => (
           <div
             key={`empty-${slot}`}
-            style={{
-              width: "100px",
-              height: "100px",
-              border: "1px solid gray",
-            }}
+            className="w-[100px] h-[100px] border border-gray-500 flex items-center justify-center"
           />
         ))}
         {Array.isArray(mountDaysArray) && mountDaysArray.length > 0 ? (
@@ -83,15 +80,10 @@ const CalendarPage = () => {
             return (
               <div
                 key={day}
-                style={{
-                  // width: "100px",
-                  // height: "100px",
-                  // border: "1px solid gray",
-                  color: isItToday ? "blue" : "none",
-                  // font-weight:  isItToday ? "bold" : "none",
-                }}
                 onClick={() => handleClick(day)}
-                className="w-[100px] h-[100px] border border-gray-500 flex items-center justify-center"
+                className={`w-[100px] h-[100px] border flex items-center justify-center ${
+                  isItToday ? "text-[#96B3D2]" : ""
+                }  ${Number(dayClick) == day ? "border-teal-500" : "border-gray-500 "}`}
               >
                 {day}
               </div>
@@ -103,7 +95,11 @@ const CalendarPage = () => {
       </div>
 
       <p>Первый день недели: {dayOfWeek}</p>
-      <p>Выбранный день: {dayClick}</p>
+      {!!dayClick && (
+        <p>
+          Выбранный день: {`${yearState + "-" + mouthState + "-" + dayClick}`}
+        </p>
+      )}
     </div>
   );
 };
