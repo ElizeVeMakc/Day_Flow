@@ -62,6 +62,7 @@ const CalendarPage = () => {
   const emptySlots = Array.from({ length: emptyCount }, (_, slot) => slot);
 
   const daysOfWeek = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
   const handleClick = (day: number) => {
     setDayClick(String(day).padStart(2, "0"));
   };
@@ -70,9 +71,45 @@ const CalendarPage = () => {
 
   const choosenDayTasks = tasks.filter((task) => task.date === choosenDay);
 
+  const mounth = [
+    "январь",
+    "февраль",
+    "март",
+    "апрель",
+    "май",
+    "июнь",
+    "июль",
+    "август",
+    "сентябрь",
+    "октябрь",
+    "ноябрь",
+    "декабрь",
+  ];
+
+  const hendlerNextYear = () => {
+    if (Number(mouthState) === 12) {
+      setMouthState("01");
+      setYearState(String(Number(yearState) + 1));
+    } else {
+      setMouthState(String(Number(mouthState) + 1).padStart(2, "0"));
+    }
+  };
+
+
   return (
     <div>
-      <h1>Календарь</h1>
+      <h1 className="text-2xl font-bold">Календарь</h1>
+      <div className="m-[4px]">
+        {!!mouthState && !!yearState && (
+          <div className="flex">
+            <button>←</button>
+            <h2 className="text-xl font-bold">
+              {mounth[Number(mouthState) - 1]} {yearState}
+            </h2>
+            <button onClick={hendlerNextYear}>→</button>
+          </div>
+        )}
+      </div>
       <p>Текущая дата: {today}</p>
 
       <div className="flex flex-wrap w-[700px] italic">
@@ -100,9 +137,9 @@ const CalendarPage = () => {
             const isItToday =
               !!today && !!todayOnlyDay && Number(day) === Number(todayOnlyDay);
 
-            const haveDayTask = tasks.some(
-              (task) => String(task.date).slice(-2) === String(day),
-            );
+            const cellDate = `${yearState}-${mouthState}-${String(day).padStart(2, "0")}`;
+
+            const haveDayTask = tasks.some((task) => task.date === cellDate);
 
             return (
               <div
