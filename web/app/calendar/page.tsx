@@ -7,6 +7,7 @@ const CalendarPage = () => {
   const [lastDay, setLastDay] = useState("");
   const [today, setToday] = useState("");
   const [dayOfWeek, setDayOfWeek] = useState("");
+  const [dayClick, setDayClick] = useState(0);
 
   useEffect(() => {
     setToday(getTodayLocal());
@@ -21,12 +22,8 @@ const CalendarPage = () => {
     const firstDayMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     setDayOfWeek(firstDayMonth.getDay().toString());
 
-    console.log("firstDayMonth >>> ", firstDayMonth);
-
     setLastDay(lastDay.toString());
   }, []);
-
-  console.log("dayOfWeek >>> ", dayOfWeek);
 
   const mountDaysF = () => {
     const days = [];
@@ -42,6 +39,11 @@ const CalendarPage = () => {
   const emptySlots = Array.from({ length: emptyCount }, (_, slot) => slot);
 
   const daysOfWeek = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+  const handleClick = (day: number) => {
+    setDayClick(day);
+  };
+
+  console.log({ dayClick });
 
   return (
     <div>
@@ -49,7 +51,18 @@ const CalendarPage = () => {
       <p>Текущая дата: {today}</p>
 
       <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
-        {}
+        {daysOfWeek.map((dayOfWeek) => (
+          <div
+            key={dayOfWeek}
+            style={{
+              width: "100px",
+              height: "25px",
+              border: "1px solid gray",
+            }}
+          >
+            {dayOfWeek}
+          </div>
+        ))}
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", width: "700px" }}>
@@ -64,24 +77,34 @@ const CalendarPage = () => {
           />
         ))}
         {Array.isArray(mountDaysArray) && mountDaysArray.length > 0 ? (
-          mountDaysArray.map((day) => (
-            <div
-              key={day}
-              style={{
-                width: "100px",
-                height: "100px",
-                border: "1px solid gray",
-              }}
-            >
-              {day}
-            </div>
-          ))
+          mountDaysArray.map((day) => {
+            const todayOnlyDay = String(today).slice(-2);
+            const isItToday =
+              !!today && !!todayOnlyDay && Number(day) === Number(todayOnlyDay);
+
+            return (
+              <div
+                key={day}
+                style={{
+                  width: "100px",
+                  height: "100px",
+                  border: "1px solid gray",
+                  color: isItToday ? "blue" : "none",
+                  // font-weight:  isItToday ? "bold" : "none",
+                }}
+                onClick={() => handleClick(day)}
+              >
+                {day}
+              </div>
+            );
+          })
         ) : (
           <div>Нет подходящих результатов</div>
         )}
       </div>
 
       <p>Первый день недели: {dayOfWeek}</p>
+      <p>Выбранный день: {dayClick}</p>
     </div>
   );
 };

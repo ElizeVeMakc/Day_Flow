@@ -7,7 +7,7 @@
 ## Порядок
 
 1. [Frontend](./frontend.md) — React, TypeScript, Redux (волны + что уже закрыли)  
-2. [Next.js](./next.md) — App Router, мок-API, календарь с видами  
+2. [Next.js](./next.md) — App Router, мок-API, календарь с видами; позже переключение тем  
 3. [Backend (Go)](./backend.md) — синтаксис + задачи Easy, потом API `/tasks`, БД; там же карта LeetCode Easy / Medium / Hard  
 4. [Docker](./docker.md) — контейнеры, Compose, стек проекта  
 5. [Kafka](./kafka.md) — брокеры сообщений, события  
