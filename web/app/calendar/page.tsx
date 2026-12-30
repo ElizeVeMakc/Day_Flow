@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getTodayLocal } from "../types";
+import { taskList } from "../data";
 
 const CalendarPage = () => {
   const [lastDay, setLastDay] = useState("");
@@ -11,7 +12,10 @@ const CalendarPage = () => {
   const [mouthState, setMouthState] = useState("");
   const [yearState, setYearState] = useState("");
 
+  const [tasks, setTasks] = useState(taskList);
+
   useEffect(() => {
+    // установка дат
     setToday(getTodayLocal());
 
     const now = new Date();
@@ -28,6 +32,20 @@ const CalendarPage = () => {
     setDayOfWeek(firstDayMonth.getDay().toString());
 
     setLastDay(lastDay.toString());
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("day-flow-tasks");
+
+    if (!saved) {
+    } else {
+      try {
+        const parsedTasks = JSON.parse(saved);
+        setTasks(parsedTasks);
+      } catch (error) {
+        console.error("Error parsing tasks from localStorage:", error);
+      }
+    }
   }, []);
 
   const mountDaysF = () => {
@@ -47,6 +65,10 @@ const CalendarPage = () => {
   const handleClick = (day: number) => {
     setDayClick(String(day).padStart(2, "0"));
   };
+
+  const choosenDay = !!dayClick && `${yearState}-${mouthState}-${dayClick}`;
+
+  const choosenDayTasks = tasks.filter((task) => task.date === choosenDay);
 
   return (
     <div>
@@ -71,11 +93,16 @@ const CalendarPage = () => {
             className="w-[100px] h-[100px] border border-gray-500 flex items-center justify-center"
           />
         ))}
+        {/* клетка даты */}
         {Array.isArray(mountDaysArray) && mountDaysArray.length > 0 ? (
           mountDaysArray.map((day) => {
             const todayOnlyDay = String(today).slice(-2);
             const isItToday =
               !!today && !!todayOnlyDay && Number(day) === Number(todayOnlyDay);
+
+            const haveDayTask = tasks.some(
+              (task) => String(task.date).slice(-2) === String(day),
+            );
 
             return (
               <div
@@ -85,7 +112,12 @@ const CalendarPage = () => {
                   isItToday ? "text-[#96B3D2]" : ""
                 }  ${Number(dayClick) == day ? "border-teal-500" : "border-gray-500 "}`}
               >
-                {day}
+                {day}{" "}
+                {haveDayTask ? (
+                  <div className="w-2 h-2 rounded-full bg-teal-500" />
+                ) : (
+                  ""
+                )}
               </div>
             );
           })
@@ -94,11 +126,18 @@ const CalendarPage = () => {
         )}
       </div>
 
-      <p>Первый день недели: {dayOfWeek}</p>
+      <div>Первый день недели: {dayOfWeek}</div>
+      {!!dayClick && <div>Выбранный день: {choosenDay}</div>}
+
+      <div>Количество задач: {tasks.length}</div>
+
       {!!dayClick && (
-        <p>
-          Выбранный день: {`${yearState + "-" + mouthState + "-" + dayClick}`}
-        </p>
+        <div>
+          Задачи на выбранный день:{" "}
+          {choosenDayTasks.length > 0
+            ? choosenDayTasks.map((task) => <p key={task.id}>{task.title}</p>)
+            : "Нет задач на эту дату"}
+        </div>
       )}
     </div>
   );
