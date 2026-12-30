@@ -43,8 +43,6 @@ const CalendarPage = () => {
     setDayClick(day);
   };
 
-  console.log({ dayClick });
-
   return (
     <div>
       <h1>Календарь</h1>
@@ -86,13 +84,14 @@ const CalendarPage = () => {
               <div
                 key={day}
                 style={{
-                  width: "100px",
-                  height: "100px",
-                  border: "1px solid gray",
+                  // width: "100px",
+                  // height: "100px",
+                  // border: "1px solid gray",
                   color: isItToday ? "blue" : "none",
                   // font-weight:  isItToday ? "bold" : "none",
                 }}
                 onClick={() => handleClick(day)}
+                className="w-[100px] h-[100px] border border-gray-500 flex items-center justify-center"
               >
                 {day}
               </div>
